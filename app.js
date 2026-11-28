@@ -3,6 +3,28 @@
 
   const STORAGE_SOLVED = 'sigproc_solved_v1';
   const STORAGE_CHECK = 'sigproc_check_v1';
+  const STORAGE_THEME = 'sigproc_theme_v1';
+
+  function isDark() {
+    return document.documentElement.getAttribute('data-theme') === 'dark';
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    try { localStorage.setItem(STORAGE_THEME, theme); } catch {}
+    const btn = document.getElementById('btn-theme-toggle');
+    if (btn) {
+      const icon = btn.querySelector('.theme-icon');
+      if (icon) icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'ライトモードに切替' : 'ダークモードに切替');
+    }
+    drawTwiddle();
+    drawConv();
+  }
 
   const CHECKLIST_ITEMS = [
     'サンプリング定理の条件 f_s > 2f_m（ω_m T < π）と折り返し雑音を説明できる',
@@ -228,9 +250,10 @@
     const cx = w / 2, cy = h / 2, r = 88;
 
     ctx.clearRect(0, 0, w, h);
+    const dark = isDark();
 
     // Axes
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeStyle = dark ? '#334155' : '#cbd5e1';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
     ctx.moveTo(16, cy); ctx.lineTo(w - 16, cy);
@@ -238,13 +261,13 @@
     ctx.stroke();
 
     // Axis labels
-    ctx.fillStyle = '#64748b';
+    ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
     ctx.font = '11px "JetBrains Mono", monospace';
     ctx.fillText('Re', w - 28, cy - 6);
     ctx.fillText('Im', cx + 6, 22);
 
     // Unit circle
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = dark ? '#475569' : '#94a3b8';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(cx, cy, r, 0, Math.PI * 2);
@@ -262,10 +285,10 @@
 
       ctx.beginPath();
       ctx.arc(px, py, j === rem ? 6 : 4, 0, Math.PI * 2);
-      ctx.fillStyle = j === rem ? '#0284c7' : '#cbd5e1';
+      ctx.fillStyle = j === rem ? '#38bdf8' : (dark ? '#475569' : '#cbd5e1');
       ctx.fill();
 
-      ctx.fillStyle = j === rem ? '#1e3a8a' : '#64748b';
+      ctx.fillStyle = j === rem ? (dark ? '#93c5fd' : '#1e3a8a') : (dark ? '#94a3b8' : '#64748b');
       ctx.font = (j === rem ? 'bold ' : '') + '11px "JetBrains Mono", monospace';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -279,7 +302,7 @@
     const ax = cx + r * Math.cos(activeAng);
     const ay = cy - r * Math.sin(activeAng);
 
-    ctx.strokeStyle = '#1e3a8a';
+    ctx.strokeStyle = dark ? '#60a5fa' : '#1e3a8a';
     ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -306,6 +329,7 @@
     const ctx = canvas.getContext('2d');
     const w = canvas.width, h = canvas.height;
     ctx.clearRect(0, 0, w, h);
+    const dark = isDark();
 
     // Coordinate mapping: tau in [-1.6, 2.8]
     const tMin = -1.6, tMax = 2.8;
@@ -315,31 +339,31 @@
     const toY = (val) => baseY - val * scaleY;
 
     // Grid ticks
-    ctx.strokeStyle = '#e2e8f0';
+    ctx.strokeStyle = dark ? '#1e293b' : '#e2e8f0';
     ctx.lineWidth = 1;
     for (let k = -1; k <= 2; k++) {
       const gx = toX(k);
       ctx.beginPath(); ctx.moveTo(gx, topY); ctx.lineTo(gx, baseY); ctx.stroke();
-      ctx.fillStyle = '#64748b';
+      ctx.fillStyle = dark ? '#94a3b8' : '#64748b';
       ctx.font = '11px "JetBrains Mono", monospace';
       ctx.fillText(String(k), gx - 4, baseY + 16);
     }
 
     // Axes
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = dark ? '#64748b' : '#334155';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.moveTo(padL - 8, baseY); ctx.lineTo(w - padR + 8, baseY);
     ctx.moveTo(toX(0), baseY + 8); ctx.lineTo(toX(0), topY - 8);
     ctx.stroke();
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = dark ? '#cbd5e1' : '#334155';
     ctx.fillText('τ', w - padR + 2, baseY + 15);
     ctx.fillText('1', toX(0) - 14, toY(1) + 4);
 
     // Draw x(tau) = u(tau) (tau >= 0)
-    ctx.fillStyle = 'rgba(30, 58, 138, 0.08)';
+    ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.12)' : 'rgba(30, 58, 138, 0.08)';
     ctx.fillRect(toX(0), toY(1), toX(tMax) - toX(0), baseY - toY(1));
-    ctx.strokeStyle = '#1e3a8a';
+    ctx.strokeStyle = dark ? '#60a5fa' : '#1e3a8a';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(toX(0), baseY);
@@ -357,7 +381,7 @@
     if (ovR > ovL) {
       const yL = ovL - (convT - 1);
       const yR = ovR - (convT - 1);
-      ctx.fillStyle = 'rgba(2, 132, 199, 0.28)';
+      ctx.fillStyle = dark ? 'rgba(56, 189, 248, 0.34)' : 'rgba(2, 132, 199, 0.28)';
       ctx.beginPath();
       ctx.moveTo(toX(ovL), baseY);
       ctx.lineTo(toX(ovL), toY(yL));
@@ -368,7 +392,7 @@
     }
 
     // Triangle outline for g(t - tau)
-    ctx.strokeStyle = '#0f766e';
+    ctx.strokeStyle = dark ? '#2dd4bf' : '#0f766e';
     ctx.lineWidth = 2.4;
     ctx.beginPath();
     ctx.moveTo(toX(left), baseY);
@@ -377,15 +401,15 @@
     ctx.stroke();
 
     // Labels for t-1 and t
-    ctx.fillStyle = '#0f766e';
+    ctx.fillStyle = dark ? '#2dd4bf' : '#0f766e';
     ctx.font = 'bold 11px "JetBrains Mono", monospace';
     ctx.fillText('t-1', toX(left) - 10, baseY + 29);
     ctx.fillText('t', toX(right) - 3, baseY + 29);
 
     // Legend
-    ctx.fillStyle = '#1e3a8a';
+    ctx.fillStyle = dark ? '#93c5fd' : '#1e3a8a';
     ctx.fillText('x(τ) = u(τ)', w - 96, 22);
-    ctx.fillStyle = '#0f766e';
+    ctx.fillStyle = dark ? '#2dd4bf' : '#0f766e';
     ctx.fillText('g(t-τ)', toX(right) - 20, toY(1) - 8);
 
     // Calculate y(t)
@@ -597,6 +621,16 @@
 
   // ==================== Event Wiring ====================
   function initEvents() {
+    // Theme toggle
+    const themeBtn = document.getElementById('btn-theme-toggle');
+    if (themeBtn) {
+      const icon = themeBtn.querySelector('.theme-icon');
+      if (icon) icon.textContent = isDark() ? '☀️' : '🌙';
+      themeBtn.addEventListener('click', () => {
+        applyTheme(isDark() ? 'light' : 'dark');
+      });
+    }
+
     // Checklist reset
     document.getElementById('btn-reset-checklist')?.addEventListener('click', () => {
       checkMap = {};
