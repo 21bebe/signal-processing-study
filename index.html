@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>信号処理 テスト対策ノート｜第5回 DFT・第7回 畳み込み積分</title>
+  <meta name="description" content="信号処理の中間試験対策サイト。第5回（離散フーリエ変換）と第7回（畳み込み積分・複素フーリエ展開）の要点・公式・問題演習・過去問・授業資料をまとめて学習できます。" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M2 12C4.5 12 5 4 7.5 4C10 4 10 20 12.5 20C15 20 15.5 6 18 6C20 6 20.5 12 22 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">信号処理 テスト対策</span>
+          <span class="brand-sub">範囲：第5回 DFT ・ 第7回(6) 畳み込み積分</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        <button class="nav-btn active" data-nav="home">ホーム</button>
+        <button class="nav-btn" data-nav="formulas">要点・公式</button>
+        <button class="nav-btn" data-nav="problems">問題演習</button>
+        <button class="nav-btn" data-nav="past-exams">過去問</button>
+        <button class="nav-btn" data-nav="slides">授業資料</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-badge">中間試験 集中対策｜第5回・第7回(6)対応</div>
+        <h1>信号処理 テスト勉強ポータル</h1>
+        <p class="hero-desc">
+          テスト範囲の <strong>第5回（離散フーリエ変換・サンプリング定理）</strong> と
+          <strong>第7回（LTIシステム・畳み込み積分・複素フーリエ展開）</strong> に特化した学習サイトです。
+          要点整理・公式集・演習問題・直結する過去問（2022〜2025年度）・授業スライドをスマホやPCからいつでも確認できます。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="formulas">要点・公式から始める</button>
+          <button class="btn btn-secondary" data-nav="past-exams">過去問を解く（4年分）</button>
+          <button class="btn btn-ghost" data-nav="slides">授業スライドを見る</button>
+        </div>
+      </div>
+
+      <!-- Progress Summary -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">演習問題の達成度</div>
+          <div class="stat-value"><span id="stat-prob-done">0</span> / <span id="stat-prob-total">0</span> 問</div>
+          <div class="progress-track"><div id="stat-prob-bar" class="progress-fill"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">過去問の達成度</div>
+          <div class="stat-value"><span id="stat-past-done">0</span> / <span id="stat-past-total">0</span> 問</div>
+          <div class="progress-track"><div id="stat-past-bar" class="progress-fill teal"></div></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">収録授業スライド</div>
+          <div class="stat-value">106 枚</div>
+          <p class="stat-note">5.pdf / 6.pdf / 6問題.pdf / 6問題2.pdf（個人情報マスク済）</p>
+        </div>
+      </div>
+
+      <!-- Quick Jump Cards -->
+      <h2 class="section-heading">コンテンツ一覧</h2>
+      <div class="card-grid-2">
+        <article class="feature-card" data-nav="formulas">
+          <div class="feature-tag tag-blue">01 / SUMMARY &amp; FORMULAS</div>
+          <h3>要点・公式まとめ＋インタラクティブ図解</h3>
+          <p>サンプリング定理、回転子 $W_N^{nk}$ と行列計算、LTIシステムと畳み込み積分の手順、複素フーリエ展開、さらに試験配布の公式集まで網羅。単位円と畳み込みの動く図解付き。</p>
+          <span class="card-link">要点・公式を見る →</span>
+        </article>
+
+        <article class="feature-card" data-nav="problems">
+          <div class="feature-tag tag-teal">02 / EXERCISES</div>
+          <h3>問題演習まとめ（ヒント・途中式付き）</h3>
+          <p>第5回の練習問題1〜3・課題1〜2、第7回のインパルス応答・畳み込み練習問題1〜3・課題1〜2、複素フーリエ展開の問題1〜3・章末問題5-35を完全収録。</p>
+          <span class="card-link">問題演習へ進む →</span>
+        </article>
+
+        <article class="feature-card" data-nav="past-exams">
+          <div class="feature-tag tag-amber">03 / PAST EXAMS</div>
+          <h3>過去問まとめ（2022〜2025年度）</h3>
+          <p>今回の出題範囲（DFT・回転子・畳み込み積分）に直結する過去4年分の期末小テストを全問＋詳細解答付きで収録。中間試験過去問の関連ポイントも参考掲載。</p>
+          <span class="card-link">過去問に挑戦する →</span>
+        </article>
+
+        <article class="feature-card" data-nav="slides">
+          <div class="feature-tag tag-slate">04 / SLIDE VIEWER</div>
+          <h3>授業資料そのままビューア</h3>
+          <p>第5回（58枚）、第7回（39枚）、問題パート（7枚）、練習問題（2枚）の全スライドをページ送り・サムネイル・重要スライドジャンプ付きで快適に閲覧。</p>
+          <span class="card-link">授業資料を開く →</span>
+        </article>
+      </div>
+
+      <!-- Study Strategy Checklist -->
+      <div class="panel">
+        <div class="panel-header">
+          <h2>試験直前チェックリスト（ここを押さえればOK）</h2>
+          <button class="btn-text" id="btn-reset-checklist">リセット</button>
+        </div>
+        <div id="study-checklist" class="checklist"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. FORMULAS & KEY POINTS ==================== -->
+    <section id="view-formulas" class="view">
+      <div class="view-header">
+        <div>
+          <span class="view-kicker">KEY POINTS &amp; FORMULAS</span>
+          <h1>資料の重要ポイント・公式まとめ</h1>
+          <p>第5回（DFT）・第7回（畳み込み積分）・複素フーリエ展開の必須知識と、試験で配布される公式集を整理しました。</p>
+        </div>
+      </div>
+
+      <div class="pill-tabs" id="formula-tabs">
+        <button class="pill active" data-ftab="all">すべて表示</button>
+        <button class="pill" data-ftab="dft">第5回：DFT・回転子</button>
+        <button class="pill" data-ftab="conv">第7回：畳み込み積分</button>
+        <button class="pill" data-ftab="fourier">複素フーリエ・スペクトル</button>
+        <button class="pill" data-ftab="sheet">試験配布の公式集</button>
+      </div>
+
+      <!-- Interactive Visualizers -->
+      <div class="viz-grid">
+        <!-- Twiddle Factor Visualizer -->
+        <div class="panel viz-panel" data-fcat="dft">
+          <div class="panel-header">
+            <h3>インタラクティブ図解①：回転子 $W_N^{nk}$ の単位円</h3>
+            <div class="seg-control">
+              <button class="seg-btn active" data-n="4">N = 4</button>
+              <button class="seg-btn" data-n="8">N = 8</button>
+            </div>
+          </div>
+          <p class="viz-caption">指数 $m = nk$ を動かして、時計回りの回転と巡回性（$W_N^{m+N} = W_N^m$）を体感しよう。</p>
+          <div class="viz-body">
+            <canvas id="twiddle-canvas" width="260" height="260"></canvas>
+            <div class="viz-controls">
+              <label class="slider-label">
+                指数 $m = nk$ : <strong id="twiddle-m-val">1</strong>
+                <input type="range" id="twiddle-m" min="0" max="16" value="1" />
+              </label>
+              <div class="viz-readout" id="twiddle-readout"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Convolution Visualizer -->
+        <div class="panel viz-panel" data-fcat="conv">
+          <div class="panel-header">
+            <h3>インタラクティブ図解②：畳み込み積分スライド</h3>
+            <span class="badge badge-teal">例題 $u(t) * (1-t)$</span>
+          </div>
+          <p class="viz-caption">時刻 $t$ を動かすと $g(t-\tau)$ が右へスライドし、青斜線の重なり面積が $y(t)$ になります。</p>
+          <div class="viz-body-col">
+            <canvas id="conv-canvas" width="520" height="210"></canvas>
+            <label class="slider-label">
+              時刻 $t$ = <strong id="conv-t-val">0.60</strong>
+              <input type="range" id="conv-t" min="-0.6" max="2.2" step="0.05" value="0.6" />
+            </label>
+            <div class="viz-readout" id="conv-readout"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="formulas-container" class="formula-sections"></div>
+    </section>
+
+    <!-- ==================== 3. PROBLEMS ==================== -->
+    <section id="view-problems" class="view">
+      <div class="view-header">
+        <div>
+          <span class="view-kicker">PRACTICE EXERCISES</span>
+          <h1>問題演習まとめ</h1>
+          <p>授業スライド・配布プリント・教室外学習課題の問題をすべて整理。まずは自分で解き、「ヒント」「詳しい解答」で確認しましょう。</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="pill-tabs" id="problem-filters">
+          <button class="pill active" data-pfilter="all">すべて</button>
+          <button class="pill" data-pfilter="dft">第5回：DFT</button>
+          <button class="pill" data-pfilter="conv">第7回：畳み込み</button>
+          <button class="pill" data-pfilter="fourier">複素フーリエ</button>
+        </div>
+        <label class="toggle-check">
+          <input type="checkbox" id="filter-unsolved-only" />
+          <span>未完了のみ表示</span>
+        </label>
+      </div>
+
+      <div id="problems-container" class="problem-list"></div>
+    </section>
+
+    <!-- ==================== 4. PAST EXAMS ==================== -->
+    <section id="view-past-exams" class="view">
+      <div class="view-header">
+        <div>
+          <span class="view-kicker">PAST EXAMS (2022–2025)</span>
+          <h1>過去問まとめ（出題範囲直結）</h1>
+          <p>今回の範囲（離散フーリエ変換・畳み込み積分）がそのまま出題された過去4年分の期末小テストを全問解説付きで掲載。中間過去問の関連ポイントも末尾にまとめています。</p>
+        </div>
+      </div>
+
+      <div class="callout callout-amber">
+        <strong>過去問から分かる「鉄板出題パターン」</strong>
+        <ul>
+          <li><strong>畳み込み積分（毎年必出・15〜30点）</strong>：(1) $g(-\tau)$ の図示 → (2) $g(-\tau \pm a)$ の図示 → (3) $t$ の範囲ごとの重なり分類 → (4) 各区間の積分計算。端の連続性チェック（境界で値が一致するか）で計算ミスを即発見できます！</li>
+          <li><strong>離散フーリエ変換（毎年必出・20〜25点）</strong>：① 回転子 $W_N^{nk}$ の単位円図示（$N=4$ または $N=8$）→ ② 回転子行列 $W_{NN}, W^*_{NN}$ → ③ 行列積で DFT / IDFT → ④ $\sin, \cos$ の解析式に直す。</li>
+        </ul>
+      </div>
+
+      <div class="pill-tabs" id="past-year-tabs">
+        <button class="pill active" data-year="2025">2025年度（2026/1実施）</button>
+        <button class="pill" data-year="2024">2024年度</button>
+        <button class="pill" data-year="2023">2023年度</button>
+        <button class="pill" data-year="2022">2022年度</button>
+        <button class="pill" data-year="midterm-ref">中間過去問の関連参考</button>
+      </div>
+
+      <div id="past-exams-container" class="problem-list"></div>
+    </section>
+
+    <!-- ==================== 5. SLIDE VIEWER ==================== -->
+    <section id="view-slides" class="view">
+      <div class="view-header">
+        <div>
+          <span class="view-kicker">LECTURE MATERIALS</span>
+          <h1>授業資料そのままビューア</h1>
+          <p>配布された授業スライド・問題プリントをそのまま閲覧できます（氏名・教員名・学科名などの個人情報はすべてマスク済みです）。</p>
+        </div>
+      </div>
+
+      <div class="pill-tabs" id="deck-tabs">
+        <button class="pill active" data-deck="lec5">第5回 離散フーリエ変換 (58枚)</button>
+        <button class="pill" data-deck="lec6">第7回(6) 畳み込み積分 (39枚)</button>
+        <button class="pill" data-deck="prob6a">複素フーリエ問題 (7枚)</button>
+        <button class="pill" data-deck="prob6b">畳み込み練習問題 (2枚)</button>
+      </div>
+
+      <div class="bookmark-bar" id="slide-bookmarks"></div>
+
+      <div class="slide-stage-card">
+        <div class="slide-toolbar">
+          <div class="slide-counter">
+            <span id="slide-deck-name">第5回 離散フーリエ変換</span>
+            <strong><span id="slide-curr">1</span> / <span id="slide-total">58</span></strong>
+          </div>
+          <div class="slide-nav-controls">
+            <button class="btn btn-secondary btn-sm" id="btn-prev-slide">← 前へ</button>
+            <input type="number" id="slide-jump-input" min="1" value="1" aria-label="ページ番号" />
+            <button class="btn btn-secondary btn-sm" id="btn-next-slide">次へ →</button>
+            <button class="btn btn-ghost btn-sm" id="btn-zoom-slide">拡大表示</button>
+          </div>
+        </div>
+
+        <div class="slide-viewport">
+          <img id="slide-main-img" src="" alt="授業スライド" loading="eager" />
+        </div>
+        <div class="slide-caption-bar" id="slide-title-text">スライド 1</div>
+
+        <div class="thumb-strip" id="slide-thumbs" aria-label="スライド一覧"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Zoom Modal -->
+  <div id="zoom-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" id="modal-close-bg"></div>
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close-btn" aria-label="閉じる">✕</button>
+      <img id="modal-img" src="" alt="拡大スライド" />
+      <div class="modal-controls">
+        <button class="btn btn-secondary btn-sm" id="modal-prev">← 前のスライド</button>
+        <span id="modal-counter">1 / 58</span>
+        <button class="btn btn-secondary btn-sm" id="modal-next">次のスライド →</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>信号処理 テスト対策ノート（第5回 DFT・第7回 畳み込み積分）｜学習用まとめサイト</p>
+    </div>
+  </footer>
+
+  <!-- Data & Scripts -->
+  <script src="data/formulas.js"></script>
+  <script src="data/problems.js"></script>
+  <script src="data/past-exams.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

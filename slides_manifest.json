@@ -1,0 +1,560 @@
+[
+  {
+    "id": "lec5",
+    "title": "第5回 離散フーリエ変換 (5.pdf)",
+    "count": 58,
+    "pages": [
+      {
+        "page": 1,
+        "file": "slides/lec5/p01.jpg",
+        "title": "信号処理"
+      },
+      {
+        "page": 2,
+        "file": "slides/lec5/p02.jpg",
+        "title": "授業スケジュール2026"
+      },
+      {
+        "page": 3,
+        "file": "slides/lec5/p03.jpg",
+        "title": "予習セクション"
+      },
+      {
+        "page": 4,
+        "file": "slides/lec5/p04.jpg",
+        "title": "フーリエ解析のイメージ"
+      },
+      {
+        "page": 5,
+        "file": "slides/lec5/p05.jpg",
+        "title": "フーリエ展開のイメージ"
+      },
+      {
+        "page": 6,
+        "file": "slides/lec5/p06.jpg",
+        "title": "フーリエ展開のイメージ"
+      },
+      {
+        "page": 7,
+        "file": "slides/lec5/p07.jpg",
+        "title": "基本の周波数の倍数にしよう"
+      },
+      {
+        "page": 8,
+        "file": "slides/lec5/p08.jpg",
+        "title": "フーリエ展開のイメージ"
+      },
+      {
+        "page": 9,
+        "file": "slides/lec5/p09.jpg",
+        "title": "フーリエ展開のイメージ"
+      },
+      {
+        "page": 10,
+        "file": "slides/lec5/p10.jpg",
+        "title": "フーリエ級数展開とフーリエ変換"
+      },
+      {
+        "page": 11,
+        "file": "slides/lec5/p11.jpg",
+        "title": "フーリエ：級数展開→変換"
+      },
+      {
+        "page": 12,
+        "file": "slides/lec5/p12.jpg",
+        "title": "フーリエ変換の導入"
+      },
+      {
+        "page": 13,
+        "file": "slides/lec5/p13.jpg",
+        "title": "フーリエ変換の表記いろいろ"
+      },
+      {
+        "page": 14,
+        "file": "slides/lec5/p14.jpg",
+        "title": "サンプリング定理"
+      },
+      {
+        "page": 15,
+        "file": "slides/lec5/p15.jpg",
+        "title": "サンプリング定理"
+      },
+      {
+        "page": 16,
+        "file": "slides/lec5/p16.jpg",
+        "title": "理論的な話"
+      },
+      {
+        "page": 17,
+        "file": "slides/lec5/p17.jpg",
+        "title": "サンプリングされた信号"
+      },
+      {
+        "page": 18,
+        "file": "slides/lec5/p18.jpg",
+        "title": "サンプリング定理の導出"
+      },
+      {
+        "page": 19,
+        "file": "slides/lec5/p19.jpg",
+        "title": "𝐹(Ω)の形状の異なり"
+      },
+      {
+        "page": 20,
+        "file": "slides/lec5/p20.jpg",
+        "title": "重なりがないようにしたい"
+      },
+      {
+        "page": 21,
+        "file": "slides/lec5/p21.jpg",
+        "title": "離散フーリエ変換（DFT）"
+      },
+      {
+        "page": 22,
+        "file": "slides/lec5/p22.jpg",
+        "title": "離散フーリエ変換DFT"
+      },
+      {
+        "page": 23,
+        "file": "slides/lec5/p23.jpg",
+        "title": "離散フーリエ変換DFT"
+      },
+      {
+        "page": 24,
+        "file": "slides/lec5/p24.jpg",
+        "title": "離散時間信号のフーリエ変換"
+      },
+      {
+        "page": 25,
+        "file": "slides/lec5/p25.jpg",
+        "title": "回転子"
+      },
+      {
+        "page": 26,
+        "file": "slides/lec5/p26.jpg",
+        "title": "回転子"
+      },
+      {
+        "page": 27,
+        "file": "slides/lec5/p27.jpg",
+        "title": "回転子の性質"
+      },
+      {
+        "page": 28,
+        "file": "slides/lec5/p28.jpg",
+        "title": "回転子を使ったDFTの表記"
+      },
+      {
+        "page": 29,
+        "file": "slides/lec5/p29.jpg",
+        "title": "回転子を使ったDFTの表記"
+      },
+      {
+        "page": 30,
+        "file": "slides/lec5/p30.jpg",
+        "title": "回転子を使ったDFTの表記"
+      },
+      {
+        "page": 31,
+        "file": "slides/lec5/p31.jpg",
+        "title": "行列式とＤＦＴ"
+      },
+      {
+        "page": 32,
+        "file": "slides/lec5/p32.jpg",
+        "title": "練習問題（１）"
+      },
+      {
+        "page": 33,
+        "file": "slides/lec5/p33.jpg",
+        "title": "練習問題（２）"
+      },
+      {
+        "page": 34,
+        "file": "slides/lec5/p34.jpg",
+        "title": "逆離散フーリエ変換"
+      },
+      {
+        "page": 35,
+        "file": "slides/lec5/p35.jpg",
+        "title": "練習問題（３）"
+      },
+      {
+        "page": 36,
+        "file": "slides/lec5/p36.jpg",
+        "title": "この行列変換を高速化する手法"
+      },
+      {
+        "page": 37,
+        "file": "slides/lec5/p37.jpg",
+        "title": "DFTの課題とFFT"
+      },
+      {
+        "page": 38,
+        "file": "slides/lec5/p38.jpg",
+        "title": "練習問題（４）"
+      },
+      {
+        "page": 39,
+        "file": "slides/lec5/p39.jpg",
+        "title": "練習問題（５）サンプリング定理"
+      },
+      {
+        "page": 40,
+        "file": "slides/lec5/p40.jpg",
+        "title": "今日の教室外学習課題"
+      },
+      {
+        "page": 41,
+        "file": "slides/lec5/p41.jpg",
+        "title": "教室外学習課題（１）：N点のDFT"
+      },
+      {
+        "page": 42,
+        "file": "slides/lec5/p42.jpg",
+        "title": "教室外学習課題（２）"
+      },
+      {
+        "page": 43,
+        "file": "slides/lec5/p43.jpg",
+        "title": "FIN"
+      },
+      {
+        "page": 44,
+        "file": "slides/lec5/p44.jpg",
+        "title": "練習問題の回答"
+      },
+      {
+        "page": 45,
+        "file": "slides/lec5/p45.jpg",
+        "title": "練習問題（１）"
+      },
+      {
+        "page": 46,
+        "file": "slides/lec5/p46.jpg",
+        "title": "46"
+      },
+      {
+        "page": 47,
+        "file": "slides/lec5/p47.jpg",
+        "title": "解答例"
+      },
+      {
+        "page": 48,
+        "file": "slides/lec5/p48.jpg",
+        "title": "解答例"
+      },
+      {
+        "page": 49,
+        "file": "slides/lec5/p49.jpg",
+        "title": "解答例２"
+      },
+      {
+        "page": 50,
+        "file": "slides/lec5/p50.jpg",
+        "title": "解答例２"
+      },
+      {
+        "page": 51,
+        "file": "slides/lec5/p51.jpg",
+        "title": "元々の信号はどんな信号？"
+      },
+      {
+        "page": 52,
+        "file": "slides/lec5/p52.jpg",
+        "title": "52"
+      },
+      {
+        "page": 53,
+        "file": "slides/lec5/p53.jpg",
+        "title": "書いてみる"
+      },
+      {
+        "page": 54,
+        "file": "slides/lec5/p54.jpg",
+        "title": "練習問題（２）"
+      },
+      {
+        "page": 55,
+        "file": "slides/lec5/p55.jpg",
+        "title": "練習問題（２）"
+      },
+      {
+        "page": 56,
+        "file": "slides/lec5/p56.jpg",
+        "title": "56"
+      },
+      {
+        "page": 57,
+        "file": "slides/lec5/p57.jpg",
+        "title": "57"
+      },
+      {
+        "page": 58,
+        "file": "slides/lec5/p58.jpg",
+        "title": "58"
+      }
+    ]
+  },
+  {
+    "id": "lec6",
+    "title": "第7回(6) 畳み込み積分 (6.pdf)",
+    "count": 39,
+    "pages": [
+      {
+        "page": 1,
+        "file": "slides/lec6/p01.jpg",
+        "title": "信号処理"
+      },
+      {
+        "page": 2,
+        "file": "slides/lec6/p02.jpg",
+        "title": "授業スケジュール2026"
+      },
+      {
+        "page": 3,
+        "file": "slides/lec6/p03.jpg",
+        "title": "導入（自主学習用資料）"
+      },
+      {
+        "page": 4,
+        "file": "slides/lec6/p04.jpg",
+        "title": "特別な信号：インパルス信号"
+      },
+      {
+        "page": 5,
+        "file": "slides/lec6/p05.jpg",
+        "title": "単位インパルス信号"
+      },
+      {
+        "page": 6,
+        "file": "slides/lec6/p06.jpg",
+        "title": "𝑢(𝑡)と𝛿(𝑡)の関係"
+      },
+      {
+        "page": 7,
+        "file": "slides/lec6/p07.jpg",
+        "title": "LTIシステムと畳み込み"
+      },
+      {
+        "page": 8,
+        "file": "slides/lec6/p08.jpg",
+        "title": "◼事前知識：LTIシステム"
+      },
+      {
+        "page": 9,
+        "file": "slides/lec6/p09.jpg",
+        "title": "◼事前知識２"
+      },
+      {
+        "page": 10,
+        "file": "slides/lec6/p10.jpg",
+        "title": "連続時間信号の階段信号による近似"
+      },
+      {
+        "page": 11,
+        "file": "slides/lec6/p11.jpg",
+        "title": "連続時間信号の階段信号による近似"
+      },
+      {
+        "page": 12,
+        "file": "slides/lec6/p12.jpg",
+        "title": "手順２：補足"
+      },
+      {
+        "page": 13,
+        "file": "slides/lec6/p13.jpg",
+        "title": "手順２：補足"
+      },
+      {
+        "page": 14,
+        "file": "slides/lec6/p14.jpg",
+        "title": "インパルス応答によるLTIシステムの記述"
+      },
+      {
+        "page": 15,
+        "file": "slides/lec6/p15.jpg",
+        "title": "LTIシステムの特徴"
+      },
+      {
+        "page": 16,
+        "file": "slides/lec6/p16.jpg",
+        "title": "LTIシステムとインパルス応答"
+      },
+      {
+        "page": 17,
+        "file": "slides/lec6/p17.jpg",
+        "title": "なぜか？"
+      },
+      {
+        "page": 18,
+        "file": "slides/lec6/p18.jpg",
+        "title": "LTIシステムとインパルス応答"
+      },
+      {
+        "page": 19,
+        "file": "slides/lec6/p19.jpg",
+        "title": "結論"
+      },
+      {
+        "page": 20,
+        "file": "slides/lec6/p20.jpg",
+        "title": "本論：畳み込み積分とその計算"
+      },
+      {
+        "page": 21,
+        "file": "slides/lec6/p21.jpg",
+        "title": "畳み込み積分"
+      },
+      {
+        "page": 22,
+        "file": "slides/lec6/p22.jpg",
+        "title": "畳み込み積分"
+      },
+      {
+        "page": 23,
+        "file": "slides/lec6/p23.jpg",
+        "title": "インパルス応答の計算"
+      },
+      {
+        "page": 24,
+        "file": "slides/lec6/p24.jpg",
+        "title": "畳み込み積分の式"
+      },
+      {
+        "page": 25,
+        "file": "slides/lec6/p25.jpg",
+        "title": "畳み込み積分の例題"
+      },
+      {
+        "page": 26,
+        "file": "slides/lec6/p26.jpg",
+        "title": "まずは次を考えてみましょう"
+      },
+      {
+        "page": 27,
+        "file": "slides/lec6/p27.jpg",
+        "title": "まずは次を考えてみましょう"
+      },
+      {
+        "page": 28,
+        "file": "slides/lec6/p28.jpg",
+        "title": "ケース分けすると・・・"
+      },
+      {
+        "page": 29,
+        "file": "slides/lec6/p29.jpg",
+        "title": "ケース分けすると・・・"
+      },
+      {
+        "page": 30,
+        "file": "slides/lec6/p30.jpg",
+        "title": "ケース分けすると・・・"
+      },
+      {
+        "page": 31,
+        "file": "slides/lec6/p31.jpg",
+        "title": "回答"
+      },
+      {
+        "page": 32,
+        "file": "slides/lec6/p32.jpg",
+        "title": "畳み込み積分とフーリエ変換"
+      },
+      {
+        "page": 33,
+        "file": "slides/lec6/p33.jpg",
+        "title": "今日の課題"
+      },
+      {
+        "page": 34,
+        "file": "slides/lec6/p34.jpg",
+        "title": "練習問題（１）"
+      },
+      {
+        "page": 35,
+        "file": "slides/lec6/p35.jpg",
+        "title": "練習問題（２）"
+      },
+      {
+        "page": 36,
+        "file": "slides/lec6/p36.jpg",
+        "title": "練習問題（３）"
+      },
+      {
+        "page": 37,
+        "file": "slides/lec6/p37.jpg",
+        "title": "教室外学習課題"
+      },
+      {
+        "page": 38,
+        "file": "slides/lec6/p38.jpg",
+        "title": "中間試験までの学習について"
+      },
+      {
+        "page": 39,
+        "file": "slides/lec6/p39.jpg",
+        "title": "FIN"
+      }
+    ]
+  },
+  {
+    "id": "prob6a",
+    "title": "複素フーリエ展開 問題パート (6問題.pdf)",
+    "count": 7,
+    "pages": [
+      {
+        "page": 1,
+        "file": "slides/prob6a/p01.jpg",
+        "title": "問題パート"
+      },
+      {
+        "page": 2,
+        "file": "slides/prob6a/p02.jpg",
+        "title": "問題１"
+      },
+      {
+        "page": 3,
+        "file": "slides/prob6a/p03.jpg",
+        "title": "問題2"
+      },
+      {
+        "page": 4,
+        "file": "slides/prob6a/p04.jpg",
+        "title": "問題３"
+      },
+      {
+        "page": 5,
+        "file": "slides/prob6a/p05.jpg",
+        "title": "教室外学習課題"
+      },
+      {
+        "page": 6,
+        "file": "slides/prob6a/p06.jpg",
+        "title": "本日の課題：章末問題5"
+      },
+      {
+        "page": 7,
+        "file": "slides/prob6a/p07.jpg",
+        "title": "FIN"
+      }
+    ]
+  },
+  {
+    "id": "prob6b",
+    "title": "畳み込み積分 練習問題 (6問題2.pdf)",
+    "count": 2,
+    "pages": [
+      {
+        "page": 1,
+        "file": "slides/prob6b/p01.jpg",
+        "title": "信号処理 第６回 畳み込み積分 練習問題"
+      },
+      {
+        "page": 2,
+        "file": "slides/prob6b/p02.jpg",
+        "title": "練習問題２"
+      }
+    ]
+  }
+]
