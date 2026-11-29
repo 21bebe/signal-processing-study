@@ -101,13 +101,51 @@ window.PAST_EXAMS_DATA = {
         <div class="sol-step">
           <strong>(1) $g(-\\tau - 2)$ の式・範囲と図示</strong>
           <p>$0 \\le -\\tau - 2 \\le 1$ に $+2$ を足すと $2 \\le -\\tau \\le 3$、$-1$ を掛けて $\\mathbf{-3 \\le \\tau \\le -2}$。</p>
-          <p>式は $g(-\\tau - 2) = 1 - (-\\tau - 2) = \\tau + 3$。</p>
-          <p>端点の値：$\\tau=-3$ で $0$、$\\tau=-2$ で $1$ → <strong>$[-3, -2]$ で右上がりの直角三角形（高さ $1$）</strong>。</p>
+          <p>式は $g(-\\tau - 2) = 1 - (-\\tau - 2) = \\tau + 3$。端点は $\\tau=-3$ で $0$、$\\tau=-2$ で $1$。</p>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 230, height: 120, xMin: -4, xMax: 1, yMin: -0.2, yMax: 1.4,
+              title: '(1) g(-τ - 2) の答え', xLabel: 'τ',
+              ticksX: [-3, -2, 0], ticksY: [1],
+              curves: [{ pts: [[-3, 0], [-2, 1], [-2, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+          </div>
         </div>
         <div class="sol-step">
-          <strong>(2) $g(t-\\tau)$ の式と重なり方の5分類</strong>
+          <strong>(2) $g(t-\\tau)$ の式と重なり方の5分類（図解）</strong>
           <p>$0 \\le t - \\tau \\le 1 \\iff \\mathbf{t - 1 \\le \\tau \\le t}$ で、式は $g(t-\\tau) = 1 - (t - \\tau) = \\mathbf{\\tau + (1 - t)}$。</p>
-          <p>$f(\\tau)$（$[0,1]$ で $1$、$[1,2]$ で $2$）との共通部分で5つに分ける：</p>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 205, height: 125, xMin: -1, xMax: 3, yMin: -0.2, yMax: 2.5,
+              title: '② 0 ≤ t < 1（[0, t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.65, l: 't', color: '#0f766e' }, 1, 2], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-0.35, 0], [0.65, 1], [0.65, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.35], [0.65, 1], [0.65, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 125, xMin: -0.5, xMax: 3, yMin: -0.2, yMax: 2.5,
+              title: '③ 1 ≤ t < 2（[t-1,1]と[1,t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.5, l: 't-1', color: '#0f766e' }, 1, { v: 1.5, l: 't', color: '#0f766e' }, 2], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[0.5, 0], [1.5, 1], [1.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0.5, 0], [1.5, 1], [1.5, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 125, xMin: -0.5, xMax: 3.2, yMin: -0.2, yMax: 2.5,
+              title: '④ 2 ≤ t ≤ 3（[t-1, 2]）', xLabel: 'τ',
+              ticksX: [0, 1, { v: 1.5, l: 't-1', color: '#0f766e' }, 2, { v: 2.5, l: 't', color: '#0f766e' }], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[1.5, 0], [2.5, 1], [2.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[1.5, 0], [2, 0.5], [2, 0]]
+            })}
+          </div>
           <ul>
             <li>① $t < 0$：重なりなし</li>
             <li>② $0 \\le t < 1$：$[0, t]$ で $f=1$ と重なる</li>
@@ -170,6 +208,7 @@ window.PAST_EXAMS_DATA = {
         <div class="sol-step">
           <strong>①・② $N=8$ の回転子図示と要素</strong>
           <p>$W_8^m = e^{-i\\frac{2\\pi}{8}m} = e^{-i\\frac{\\pi}{4}m}$。単位円上で $W_8^0=1$ から<strong>時計回りに $45^\\circ$ ずつ</strong>配置する。</p>
+          <div class="svg-figure">${SVG.unitCircle(8)}</div>
           <ul>
             <li>$W_8^1 = e^{-i\\frac{\\pi}{4}} = \\cos\\frac{\\pi}{4} - i\\sin\\frac{\\pi}{4} = \\mathbf{\\dfrac{\\sqrt{2} - i\\sqrt{2}}{2}}$</li>
             <li>$W_8^2 = e^{-i\\frac{\\pi}{2}} = \\mathbf{-i}$</li>
@@ -234,6 +273,7 @@ window.PAST_EXAMS_DATA = {
         </div>
         <div class="sol-step">
           <strong>① 回転子 $N=4$ の値と図示</strong>
+          <div class="svg-figure">${SVG.unitCircle(4)}</div>
           <ul>
             <li>$W_4^0 = e^0 = 1$（右端）、$W_4^1 = e^{-i\\frac{\\pi}{2}} = -i$（真下）</li>
             <li>$W_4^2 = e^{-i\\pi} = -1$（左端）、$W_4^3 = e^{-i\\frac{3\\pi}{2}} = i$（真上）</li>
@@ -317,14 +357,70 @@ window.PAST_EXAMS_DATA = {
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(1)・(2) $g(-\\tau)$ と $g(-\\tau - 2)$</strong>
+          <strong>(1)・(2) $g(-\\tau)$ と $g(-\\tau - 2)$ の答え図</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 215, height: 120, xMin: -3, xMax: 1, yMin: -0.2, yMax: 1.4,
+              title: '(1) g(-τ)', xLabel: 'τ',
+              ticksX: [-2, -1, 0], ticksY: [1],
+              curves: [{ pts: [[-2, 0], [-1, 1], [0, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+            ${SVG.plot({
+              width: 215, height: 120, xMin: -5, xMax: 1, yMin: -0.2, yMax: 1.4,
+              title: '(2) g(-τ - 2)', xLabel: 'τ',
+              ticksX: [-4, -3, -2, 0], ticksY: [1],
+              curves: [{ pts: [[-4, 0], [-3, 1], [-2, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+          </div>
           <ul>
             <li>$g(-\\tau)$：$[-1, 0]$ で $-\\tau$、$[-2, -1]$ で $\\tau+2$ → <strong>底辺 $[-2, 0]$、頂点 $(-1, 1)$ の二等辺三角形</strong></li>
             <li>$g(-\\tau - 2)$：左に $2$ ずらす → <strong>底辺 $[-4, -2]$、頂点 $(-3, 1)$ の二等辺三角形</strong></li>
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(3)・(4) 範囲ごとの積分（途中式フル展開）</strong>
+          <strong>(3)・(4) 重なり方の図解と範囲ごとの積分（途中式フル展開）</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 195, height: 118, xMin: -1.6, xMax: 2.6, yMin: -0.2, yMax: 1.45,
+              title: '② 0 ≤ t ≤ 1（[0, t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.6, l: 't', color: '#0f766e' }, 2], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [2, 1], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-1.4, 0], [-0.4, 1], [0.6, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.6], [0.6, 0]]
+            })}
+            ${SVG.plot({
+              width: 195, height: 118, xMin: -1, xMax: 2.6, yMin: -0.2, yMax: 1.45,
+              title: '③ 1 < t ≤ 2（[0, t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.5, l: 't-1', color: '#0f766e' }, { v: 1.5, l: 't', color: '#0f766e' }, 2], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [2, 1], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-0.5, 0], [0.5, 1], [1.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.5], [0.5, 1], [1.5, 0]]
+            })}
+            ${SVG.plot({
+              width: 195, height: 118, xMin: -0.5, xMax: 3.1, yMin: -0.2, yMax: 1.45,
+              title: '④ 2 < t ≤ 3（[t-2, 2]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.5, l: 't-2', color: '#0f766e' }, { v: 1.5, l: 't-1', color: '#0f766e' }, 2], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [2, 1], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[0.5, 0], [1.5, 1], [2.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0.5, 0], [1.5, 1], [2, 0.5], [2, 0]]
+            })}
+            ${SVG.plot({
+              width: 195, height: 118, xMin: -0.5, xMax: 4.0, yMin: -0.2, yMax: 1.45,
+              title: '⑤ 3 < t ≤ 4（[t-2, 2]）', xLabel: 'τ',
+              ticksX: [0, { v: 1.4, l: 't-2', color: '#0f766e' }, 2, { v: 3.4, l: 't', color: '#0f766e' }], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [2, 1], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[1.4, 0], [2.4, 1], [3.4, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[1.4, 0], [2, 0.6], [2, 0]]
+            })}
+          </div>
           <p>$g(t-\\tau)$ は、右半分 $t-1 \\le \\tau \\le t$ で $t-\\tau$、左半分 $t-2 \\le \\tau \\le t-1$ で $\\tau - t + 2$。</p>
           <p><strong>① $t < 0,\\; t > 4$：</strong>重なりなし $\\implies x(t) = \\mathbf{0}$</p>
           <p><strong>② $0 \\le t \\le 1$</strong>（右半分 $[0, t]$ のみ重なる）：</p>
@@ -370,14 +466,60 @@ window.PAST_EXAMS_DATA = {
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(1)・(2) 反転とシフト</strong>
+          <strong>(1)・(2) 反転とシフトの答え図</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 210, height: 118, xMin: -2, xMax: 1.5, yMin: -0.2, yMax: 1.4,
+              title: '(1) g(-τ)', xLabel: 'τ',
+              ticksX: [-1, 0], ticksY: [1],
+              curves: [{ pts: [[-1, 0], [-1, 1], [0, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+            ${SVG.plot({
+              width: 210, height: 118, xMin: -1, xMax: 2, yMin: -0.2, yMax: 1.4,
+              title: '(2) g(-τ + 1)', xLabel: 'τ',
+              ticksX: [0, 1], ticksY: [1],
+              curves: [{ pts: [[0, 0], [0, 1], [1, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+          </div>
           <ul>
             <li>$g(-\\tau)$：$0 \\le -\\tau \\le 1 \\iff -1 \\le \\tau \\le 0$ で $-\\tau$（$\\tau=-1$ で $1$、$\\tau=0$ で $0$ の右下がり三角形）</li>
             <li>$g(-\\tau + 1)$：$0 \\le -\\tau+1 \\le 1 \\iff 0 \\le \\tau \\le 1$ で $1-\\tau$（右に $1$ ずらした三角形）</li>
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(3)・(4) 各区間の積分（途中式フル展開）</strong>
+          <strong>(3)・(4) 重なり方の図解と各区間の積分（途中式フル展開）</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 205, height: 122, xMin: -1, xMax: 3, yMin: -0.2, yMax: 2.5,
+              title: '② 0 ≤ t < 1（[0, t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.65, l: 't', color: '#0f766e' }, 1, 2], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-0.35, 0], [-0.35, 1], [0.65, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.65], [0.65, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 122, xMin: -0.5, xMax: 3, yMin: -0.2, yMax: 2.5,
+              title: '③ 1 ≤ t < 2（[t-1,1]と[1,t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.5, l: 't-1', color: '#0f766e' }, 1, { v: 1.5, l: 't', color: '#0f766e' }, 2], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[0.5, 0], [0.5, 1], [1.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0.5, 0], [0.5, 1], [1.5, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 122, xMin: -0.5, xMax: 3.2, yMin: -0.2, yMax: 2.5,
+              title: '④ 2 ≤ t < 3（[t-1, 2]）', xLabel: 'τ',
+              ticksX: [0, 1, { v: 1.5, l: 't-1', color: '#0f766e' }, 2, { v: 2.5, l: 't', color: '#0f766e' }], ticksY: [1, 2],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 2], [2, 2], [2, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[1.5, 0], [1.5, 1], [2.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[1.5, 0], [1.5, 1], [2, 0.5], [2, 0]]
+            })}
+          </div>
           <p>$g(t-\\tau) = t - \\tau$（$t-1 \\le \\tau \\le t$）。</p>
           <p><strong>① $t < 0,\\; t \\ge 3$：</strong>重なりなし $\\implies y(t) = \\mathbf{0}$</p>
           <p><strong>② $0 \\le t < 1$</strong>（$[0, t]$ で $f=1$）：</p>
@@ -414,6 +556,10 @@ window.PAST_EXAMS_DATA = {
             <li>オイラーの公式：$e^{-i\\pi k} = \\cos\\pi k - i\\sin\\pi k = \\cos\\pi k$（$\\sin\\pi k = 0$）</li>
             <li>半角の公式（公式集あり）：$1 - \\cos\\theta = 2\\sin^2\\frac{\\theta}{2}$</li>
           </ul>
+        </div>
+        <div class="sol-step">
+          <strong>① 回転子 $N=4$ の図示</strong>
+          <div class="svg-figure">${SVG.unitCircle(4)}</div>
         </div>
         <div class="sol-step">
           <strong>③ DFT行列計算</strong>
@@ -484,14 +630,60 @@ window.PAST_EXAMS_DATA = {
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(1)・(2) 反転とシフト</strong>
+          <strong>(1)・(2) 反転とシフトの答え図</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 215, height: 118, xMin: -3, xMax: 1, yMin: -0.2, yMax: 1.4,
+              title: '(1) g(-τ)', xLabel: 'τ',
+              ticksX: [-2, -1, 0], ticksY: [1],
+              curves: [{ pts: [[-2, 0], [-2, 1], [0, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+            ${SVG.plot({
+              width: 215, height: 118, xMin: -2, xMax: 2, yMin: -0.2, yMax: 1.4,
+              title: '(2) g(-τ + 1)', xLabel: 'τ',
+              ticksX: [-1, 0, 1], ticksY: [1],
+              curves: [{ pts: [[-1, 0], [-1, 1], [1, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+            })}
+          </div>
           <ul>
             <li>$g(-\\tau)$：$-2 \\le \\tau \\le 0$ で $-\\frac{1}{2}\\tau$（$\\tau=-2$ で $1$、$\\tau=0$ で $0$）</li>
             <li>$g(-\\tau + 1)$：右に $1$ ずらした $-1 \\le \\tau \\le 1$（$\\tau=-1$ で $1$、$\\tau=1$ で $0$）</li>
           </ul>
         </div>
         <div class="sol-step">
-          <strong>(3)・(4) 範囲ごとの積分（途中式フル展開）</strong>
+          <strong>(3)・(4) 重なり方の図解と範囲ごとの積分（途中式フル展開）</strong>
+          <div class="svg-figure">
+            ${SVG.plot({
+              width: 205, height: 118, xMin: -1.8, xMax: 2, yMin: -0.2, yMax: 1.45,
+              title: '② 0 ≤ t ≤ 1（[0, t]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.6, l: 't', color: '#0f766e' }, 1], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-1.4, 0], [-1.4, 1], [0.6, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.3], [0.6, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 118, xMin: -1, xMax: 2.3, yMin: -0.2, yMax: 1.45,
+              title: '③ 1 < t ≤ 2（[0, 1]）', xLabel: 'τ',
+              ticksX: [0, 1, { v: 1.5, l: 't', color: '#0f766e' }], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[-0.5, 0], [-0.5, 1], [1.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0, 0], [0, 0.75], [1, 0.25], [1, 0]]
+            })}
+            ${SVG.plot({
+              width: 205, height: 118, xMin: -0.5, xMax: 3.1, yMin: -0.2, yMax: 1.45,
+              title: '④ 2 < t ≤ 3（[t-2, 1]）', xLabel: 'τ',
+              ticksX: [0, { v: 0.5, l: 't-2', color: '#0f766e' }, 1, { v: 2.5, l: 't', color: '#0f766e' }], ticksY: [1],
+              curves: [
+                { pts: [[0, 0], [0, 1], [1, 1], [1, 0]], stroke: '#1e3a8a', fill: 'rgba(30,58,138,0.08)' },
+                { pts: [[0.5, 0], [0.5, 1], [2.5, 0]], stroke: '#0f766e' }
+              ],
+              overlap: [[0.5, 0], [0.5, 1], [1, 0.75], [1, 0]]
+            })}
+          </div>
           <p>$g(t-\\tau) = \\frac{1}{2}(t-\\tau)$（$t-2 \\le \\tau \\le t$）。</p>
           <p><strong>① $t < 0,\\; t > 3$：</strong>重なりなし $\\implies y(t) = \\mathbf{0}$</p>
           <p><strong>② $0 \\le t \\le 1$</strong>（重なり $[0, t]$）：</p>
@@ -528,6 +720,10 @@ window.PAST_EXAMS_DATA = {
             <li>DFT：$\\hat{\\mathbf{x}} = \\mathbf{W}_{44}\\mathbf{x}$、IDFT：$\\mathbf{f} = \\frac{1}{4}\\mathbf{W}^*_{44}\\hat{\\mathbf{f}}$</li>
             <li>指数→$\\sin$：$e^{i\\theta} - e^{-i\\theta} = 2i\\sin\\theta$</li>
           </ul>
+        </div>
+        <div class="sol-step">
+          <strong>① 回転子 $N=4$ の図示</strong>
+          <div class="svg-figure">${SVG.unitCircle(4)}</div>
         </div>
         <div class="sol-step">
           <strong>③ DFT（各行の途中式）</strong>

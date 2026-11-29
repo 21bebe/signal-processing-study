@@ -259,7 +259,24 @@ window.PROBLEMS_DATA = [
         </ul>
       </div>
       <div class="sol-step">
-        <strong>練習問題(1) の解答</strong>
+        <strong>練習問題(1) の解答と出力波形図</strong>
+        <div class="svg-figure">
+          ${SVG.plot({
+            width: 195, height: 118, xMin: -0.6, xMax: 2, yMin: -0.2, yMax: 2.4,
+            title: '(a) 2g(t)', xLabel: 't', ticksX: [0, 1], ticksY: [2],
+            curves: [{ pts: [[0, 0], [0, 2], [1, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+          })}
+          ${SVG.plot({
+            width: 195, height: 118, xMin: -0.5, xMax: 5, yMin: -0.2, yMax: 1.4,
+            title: '(b) g(t - 3)', xLabel: 't', ticksX: [0, 3, 4], ticksY: [1],
+            curves: [{ pts: [[3, 0], [3, 1], [4, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+          })}
+          ${SVG.plot({
+            width: 195, height: 118, xMin: -2, xMax: 1, yMin: -0.2, yMax: 1.0,
+            title: '(c) 0.5g(t + 1)', xLabel: 't', ticksX: [-1, 0], ticksY: [0.5],
+            curves: [{ pts: [[-1, 0], [-1, 0.5], [0, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+          })}
+        </div>
         <ul>
           <li>(a) $y(t) = 2g(t) = \\begin{cases} 2(1-t) & (0 \\le t \\le 1) \\\\ 0 & (\\text{その他}) \\end{cases}$（高さ2の直角三角形）</li>
           <li>(b) $y(t) = g(t-3) = \\begin{cases} 4-t & (3 \\le t \\le 4) \\\\ 0 & (\\text{その他}) \\end{cases}$（右に3シフト）</li>
@@ -355,6 +372,14 @@ window.PROBLEMS_DATA = [
           </li>
         </ul>
         <p><strong>答え：</strong>$y(t) = \\begin{cases} 2 - |t| & (-2 < t < 2) \\\\ 0 & (\\text{それ以外}) \\end{cases}$（底辺 $[-2,2]$、高さ $2$ の二等辺三角形）</p>
+        <div class="svg-figure">
+          ${SVG.plot({
+            width: 240, height: 125, xMin: -3, xMax: 3, yMin: -0.2, yMax: 2.5,
+            title: '出力波形 y(t) = 2 - |t|', xLabel: 't',
+            ticksX: [-2, 0, 2], ticksY: [2],
+            curves: [{ pts: [[-2, 0], [0, 2], [2, 0]], stroke: '#0f766e', fill: '#ccfbf1' }]
+          })}
+        </div>
       </div>
     `
   },
