@@ -376,6 +376,36 @@ window.PAST_EXAMS_DATA = {
 
   'midterm-ref': [
     {
+      id: 'pe-ref-step',
+      year: 'midterm-ref',
+      badge: '参考：過去中間 大問1（毎年必出）',
+      badgeClass: 'badge-amber',
+      title: '2023〜2025年度 中間試験 大問1：単位ステップ信号の図示・式（実問まとめ）',
+      body: `
+        <p>第1回「基本的な連続時間信号」がテストに出る場合、過去3年の中間試験で毎年大問1（14〜20点）に出た以下の形式が最有力です：</p>
+        <ul>
+          <li><strong>2023年度（R5）</strong>：(1) $u(t-3)$、$-\\frac{1}{2}t\\,u(3t)$ を図示せよ</li>
+          <li><strong>2024年度（R6）</strong>：(1) $3u(t-2)$、$2t\\,u(t)$ を図示せよ　(2) $-1$ と $1$ を交互にとる矩形パルス列を $u$ の和で表せ</li>
+          <li><strong>2025年度（R7）</strong>：(1) $\\mathrm{rect}(t)$ を $u$ を用いて表せ　(2) 波形を見て $u(t\\pm 2)$、$\\pm u(t-3)$、$2u(t)$ と $t\\,u(2t)$ のどちらの式か選べ</li>
+        </ul>
+      `,
+      hint: `
+        <p>$u(3t) = u(2t) = u(t)$（正の定数倍してもステップ位置は変わらない！）がひっかけの定番です。</p>
+      `,
+      solution: `
+        <div class="sol-step">
+          <ul>
+            <li>$u(t-3)$：$t \\ge 3$ で $1$（右に3シフト）</li>
+            <li>$-\\frac{1}{2}t\\,u(3t) = -\\frac{1}{2}t\\,u(t)$：$t < 0$ で $0$、$t \\ge 0$ で傾き $-\\frac{1}{2}$ の右下がり直線（$t=2$ で $-1$）</li>
+            <li>$3u(t-2)$：$t \\ge 2$ で高さ $3$</li>
+            <li>$2t\\,u(t)$：$t \\ge 0$ で傾き $2$ の直線</li>
+            <li>$t\\,u(2t) = t\\,u(t)$：$t \\ge 0$ で傾き $1$ の直線（$2t$ に惑わされないこと！）</li>
+            <li>$\\mathrm{rect}(t) = u(t + 0.5) - u(t - 0.5)$</li>
+          </ul>
+        </div>
+      `
+    },
+    {
       id: 'pe-ref-1',
       year: 'midterm-ref',
       badge: '参考：過去の中間試験',

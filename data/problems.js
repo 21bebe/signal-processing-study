@@ -1,4 +1,81 @@
 window.PROBLEMS_DATA = [
+  // ==================== 第1回：基本的な連続時間信号 ====================
+  {
+    id: 'p-step-1',
+    category: 'step',
+    source: '第1回 問題2・4・5（ステップ信号）',
+    difficulty: '基本・中間大問1型',
+    title: '単位ステップ信号の変形・ランプ信号・矩形/符号信号の合成',
+    body: `
+      <p>次の各問いに答えよ。</p>
+      <p>(1) 次の信号を図示し、特徴を述べよ：① $2u(t)$　② $u(2t)$　③ $u(t - 1)$　④ $tu(t)$<br>
+      (2) 単位ステップ信号 $u(t)$ を用いて、矩形信号 $\\mathrm{rect}(t)$ と符号信号 $\\mathrm{sgn}(t)$ を表せ。<br>
+      (3) $0 \\le t \\le 1$ で傾き $1$ ののこぎり状波形 $x(t) = \\begin{cases} t & (0 \\le t < 1) \\\\ 0 & (\\text{その他}) \\end{cases}$ を $u(t)$ を用いて表せ。</p>
+    `,
+    hint: `
+      <p>区間 $[a, b]$ だけ切り出すには「窓」$u(t-a) - u(t-b)$ を掛けます！または $tu(t)$ から $t=1$ で傾きを打ち消す $-(t-1)u(t-1)$ と高さ $1$ を落とす $-u(t-1)$ を引きます。</p>
+    `,
+    solution: `
+      <div class="sol-step">
+        <strong>(1) 各信号の特徴</strong>
+        <ul>
+          <li>① $2u(t)$：$t \\ge 0$ で高さ $2$、$t < 0$ で $0$</li>
+          <li>② $u(2t)$：$2t \\ge 0 \\iff t \\ge 0$ なので $u(t)$ と<strong>全く同じ波形</strong></li>
+          <li>③ $u(t-1)$：$t \\ge 1$ で $1$（$u(t)$ を右に $1$ シフト）</li>
+          <li>④ $tu(t)$：$t \\ge 0$ で傾き $1$ の直線（ランプ信号）、$t < 0$ で $0$</li>
+        </ul>
+      </div>
+      <div class="sol-step">
+        <strong>(2) 矩形信号と符号信号</strong>
+        $$\\mathrm{rect}(t) = u(t + 0.5) - u(t - 0.5), \\qquad \\mathrm{sgn}(t) = 2u(t) - 1 = u(t) - u(-t)$$
+      </div>
+      <div class="sol-step">
+        <strong>(3) のこぎり状波形</strong>
+        $$x(t) = t\\{u(t) - u(t-1)\\} = tu(t) - tu(t-1) = tu(t) - (t-1)u(t-1) - u(t-1)$$
+      </div>
+    `
+  },
+  {
+    id: 'p-step-2',
+    category: 'step',
+    source: '第1回 教室外学習課題 問題1〜3',
+    difficulty: '標準',
+    title: '正弦波のパラメータ・時間軸操作 x(1-t), x(2t)・u(7-3t)',
+    body: `
+      <p><strong>問題1：</strong>次の信号の周期 $T$、基本角周波数 $\\omega_0$、位相 $\\phi$、振幅 $A$ を求めよ。<br>
+      ① $x(t) = 20\\sin\\left(10t + \\frac{\\pi}{3}\\right)$　　② $x(t) = \\cos(t) + \\sqrt{3}\\sin(t)$</p>
+      <p><strong>問題2：</strong>$x(t) = \\begin{cases} t & (0 \\le t < 1) \\\\ 1 & (1 \\le t \\le 2) \\\\ 0 & (\\text{その他}) \\end{cases}$ に対し、① $x(t-1)$　② $x(1-t)$　③ $x(2t)$ を求めよ。</p>
+      <p><strong>問題3：</strong>① $u(7 - 3t)$　② $e^{-t}\\cos(10t)\\cdot u(t)$ の波形を説明せよ。</p>
+    `,
+    hint: `
+      <p>問題1②は三角関数の合成 $a\\cos t + b\\sin t = \\sqrt{a^2+b^2}\\sin(t + \\alpha)$（または $\\cos(t - \\beta)$）を使います。問題2②の $x(1-t)$ は「元の $0, 1, 2$ がそれぞれ $t = 1, 0, -1$ に移る」と対応点で見ると一瞬です！</p>
+    `,
+    solution: `
+      <div class="sol-step">
+        <strong>問題1</strong>
+        <ul>
+          <li>① 振幅 $A = 20$、基本角周波数 $\\omega_0 = 10$、周期 $T = \\frac{2\\pi}{10} = \\frac{\\pi}{5}$、位相 $\\phi = \\frac{\\pi}{3}$</li>
+          <li>② $\\cos t + \\sqrt{3}\\sin t = 2\\sin\\left(t + \\frac{\\pi}{6}\\right) = 2\\cos\\left(t - \\frac{\\pi}{3}\\right)$ より、振幅 $A = 2$、$\\omega_0 = 1$、周期 $T = 2\\pi$、位相 $\\frac{\\pi}{6}$（$\\sin$ 基準）または $-\\frac{\\pi}{3}$（$\\cos$ 基準）</li>
+        </ul>
+      </div>
+      <div class="sol-step">
+        <strong>問題2</strong>
+        <ul>
+          <li>① $x(t-1)$：全体を右に $1$ シフト（$[1, 2]$ で傾き $1$、$[2, 3]$ で高さ $1$）</li>
+          <li>② $x(1-t)$：左右反転して右に $1$ シフト（$[-1, 0]$ で高さ $1$、$[0, 1]$ で $1-t$ に下がる台形）</li>
+          <li>③ $x(2t)$：横軸を $\\frac{1}{2}$ 倍に圧縮（$[0, 0.5]$ で傾き $2$、$[0.5, 1]$ で高さ $1$）</li>
+        </ul>
+      </div>
+      <div class="sol-step">
+        <strong>問題3</strong>
+        <ul>
+          <li>① $u(7-3t)$：$7-3t \\ge 0 \\iff t \\le \\frac{7}{3}$ で $1$、$t > \\frac{7}{3}$ で $0$</li>
+          <li>② $e^{-t}\\cos(10t)\\cdot u(t)$：$t < 0$ で $0$、$t \\ge 0$ で振幅が $e^{-t}$ に沿って指数減衰しながら振動する減衰余弦波（$t=0$ で $1$）</li>
+        </ul>
+      </div>
+    `
+  },
+
   // ==================== 第5回：離散フーリエ変換 ====================
   {
     id: 'p-dft-1',

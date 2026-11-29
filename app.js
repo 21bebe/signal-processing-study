@@ -69,6 +69,13 @@
     prob6b: [
       { label: 'インパルス・練習1 (p1)', page: 1 },
       { label: '練習2・3 (p2)', page: 2 }
+    ],
+    lec1: [
+      { label: '単位ステップ u(t) (p4)', page: 4 },
+      { label: '矩形信号 rect(t) (p5)', page: 5 },
+      { label: '反転・スケーリング・推移 (p6)', page: 6 },
+      { label: 'ステップ信号の合成例題 (p14)', page: 14 },
+      { label: '問題5 のこぎり波 (p17)', page: 17 }
     ]
   };
 
@@ -490,7 +497,7 @@
   function renderProblems() {
     const box = document.getElementById('problems-container');
     if (!box) return;
-    const catBadge = { dft: 'badge-blue', conv: 'badge-teal', fourier: 'badge-purple' };
+    const catBadge = { step: 'badge-amber', dft: 'badge-blue', conv: 'badge-teal', fourier: 'badge-purple' };
 
     const list = (window.PROBLEMS_DATA || []).filter(p => {
       const matchCat = currentProblemFilter === 'all' || p.category === currentProblemFilter;

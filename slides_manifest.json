@@ -556,5 +556,107 @@
         "title": "練習問題２"
       }
     ]
+  },
+  {
+    "id": "lec1",
+    "title": "第1回 基本的な連続時間信号 (1.pdf p31–49)",
+    "count": 19,
+    "pages": [
+      {
+        "page": 1,
+        "file": "slides/lec1/p01.jpg",
+        "title": "(元p.31) 基本的な連続時間信号"
+      },
+      {
+        "page": 2,
+        "file": "slides/lec1/p02.jpg",
+        "title": "(元p.32) 目標"
+      },
+      {
+        "page": 3,
+        "file": "slides/lec1/p03.jpg",
+        "title": "(元p.33) 波形の形状"
+      },
+      {
+        "page": 4,
+        "file": "slides/lec1/p04.jpg",
+        "title": "(元p.34) 単位ステップ信号"
+      },
+      {
+        "page": 5,
+        "file": "slides/lec1/p05.jpg",
+        "title": "(元p.35) 矩形信号"
+      },
+      {
+        "page": 6,
+        "file": "slides/lec1/p06.jpg",
+        "title": "(元p.36) 反転,スケーリング,時間軸推移"
+      },
+      {
+        "page": 7,
+        "file": "slides/lec1/p07.jpg",
+        "title": "(元p.37) 問題１"
+      },
+      {
+        "page": 8,
+        "file": "slides/lec1/p08.jpg",
+        "title": "(元p.38) 問題２"
+      },
+      {
+        "page": 9,
+        "file": "slides/lec1/p09.jpg",
+        "title": "(元p.39) 符号信号"
+      },
+      {
+        "page": 10,
+        "file": "slides/lec1/p10.jpg",
+        "title": "(元p.40) 問題３"
+      },
+      {
+        "page": 11,
+        "file": "slides/lec1/p11.jpg",
+        "title": "(元p.41) 問題４"
+      },
+      {
+        "page": 12,
+        "file": "slides/lec1/p12.jpg",
+        "title": "(元p.42) 問題４"
+      },
+      {
+        "page": 13,
+        "file": "slides/lec1/p13.jpg",
+        "title": "(元p.43) 信号の操作（分解・合成など）"
+      },
+      {
+        "page": 14,
+        "file": "slides/lec1/p14.jpg",
+        "title": "(元p.44) 合成による信号の生成"
+      },
+      {
+        "page": 15,
+        "file": "slides/lec1/p15.jpg",
+        "title": "(元p.45) 例題のヒント"
+      },
+      {
+        "page": 16,
+        "file": "slides/lec1/p16.jpg",
+        "title": "(元p.46) 解答"
+      },
+      {
+        "page": 17,
+        "file": "slides/lec1/p17.jpg",
+        "title": "(元p.47) 問題５"
+      },
+      {
+        "page": 18,
+        "file": "slides/lec1/p18.jpg",
+        "title": "(元p.48) （２）のヒント"
+      },
+      {
+        "page": 19,
+        "file": "slides/lec1/p19.jpg",
+        "title": "(元p.49) 終わり"
+      }
+    ]
   }
 ]

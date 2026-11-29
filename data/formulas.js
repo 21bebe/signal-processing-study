@@ -1,5 +1,38 @@
 window.FORMULAS_DATA = [
   {
+    id: 'f-step',
+    category: 'step',
+    badge: '第1回・念のため対策',
+    badgeClass: 'badge-amber',
+    title: '基本的な連続時間信号（単位ステップ・矩形・符号・時間軸操作）',
+    html: `
+      <p>第1回後半の筆記内容であり、例年の中間試験で<strong>大問1（14〜20点）</strong>として必出だったテーマです。第7回の畳み込み積分の反転・スライドでもそのまま使います。</p>
+      <div class="formula-box amber">
+        $$\\text{単位ステップ信号：} \\; u(t) = \\begin{cases} 1 & (t \\ge 0) \\\\ 0 & (t < 0) \\end{cases}, \\qquad \\text{矩形信号：} \\; \\mathrm{rect}(t) = \\begin{cases} 1 & (|t| < 0.5) \\\\ 0 & (|t| > 0.5) \\end{cases}$$
+        $$\\text{符号信号：} \\; \\mathrm{sgn}(t) = \\begin{cases} 1 & (t > 0) \\\\ -1 & (t < 0) \\end{cases} = 2u(t) - 1, \\qquad \\mathrm{rect}(t) = u(t + 0.5) - u(t - 0.5)$$
+      </div>
+      <div class="formula-grid">
+        <div class="mini-card">
+          <h4>時間軸の3大操作（ミス厳禁！）</h4>
+          <ul>
+            <li><strong>時間軸推移（シフト）</strong>：$x(t - k)$ は $k > 0$ で<strong>右へ $k$ 移動</strong>（遅れ）、$x(t + k)$ は左へ移動</li>
+            <li><strong>反転</strong>：$x(-t)$ は縦軸（$t=0$）を中心に左右反転</li>
+            <li><strong>スケーリング</strong>：$x(at)$ は $a > 1$ で横方向に $\\frac{1}{a}$ 倍（縮む）、$0 < a < 1$ で伸びる</li>
+            <li><strong>重要ワザ</strong>：$u(at) = u(t)$（$a > 0$ のとき形は変わらない！例：$tu(2t) = tu(t)$）</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>反転＋シフトの安全な読み方</h4>
+          <p>$u(7 - 3t)$ や $x(1 - t)$ のように $-t$ が入るときは、<strong>中身が $0$ 以上になる条件を不等式で解く</strong>のが最も確実！</p>
+          <ul>
+            <li>$u(7 - 3t) = 1 \\iff 7 - 3t \\ge 0 \\iff t \\le \\frac{7}{3}$</li>
+            <li>$x(a - t)$ は「$x(t)$ を反転してから右に $a$ シフト」（点 $t=a$ が元の $0$ に対応）</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
     id: 'f-sampling',
     category: 'dft',
     badge: '第5回・基礎',
