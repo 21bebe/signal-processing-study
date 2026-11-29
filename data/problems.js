@@ -304,26 +304,30 @@ window.PROBLEMS_DATA = [
       <p>$g(t-\\tau) = t-\\tau$ が値を持つのは $0 < t-\\tau \\le 2 \\iff t-2 \\le \\tau < t$。$x(\\tau)$ の区間 $[0, 1]$ との重なり方は $0 < t \\le 1$、$1 < t \\le 2$、$2 < t \\le 3$ の3つに分かれます。</p>
     `,
     solution: `
-      <div class="sol-step">
-        <strong>1. $g(t-\\tau)$ の式と区間</strong>
-        <p>$0 < t - \\tau \\le 2 \\iff t-2 \\le \\tau < t$ のとき $g(t-\\tau) = t - \\tau$、それ以外は $0$。</p>
-      </div>
-      <div class="sol-step">
-        <strong>2. $t$ の範囲ごとに積分</strong>
+      <div class="sol-formula">
+        <strong>【この問題で使う公式】</strong>
         <ul>
-          <li>$t \\le 0$ または $t > 3$：重なりなし $\\implies y(t) = 0$</li>
-          <li>$0 < t \\le 1$（重なり $[0, t]$）：
-            $$y(t) = \\int_0^t 1\\cdot(t-\\tau)\\,d\\tau = \\left[t\\tau - \\frac{1}{2}\\tau^2\\right]_0^t = \\frac{1}{2}t^2$$
-          </li>
-          <li>$1 < t \\le 2$（重なり $[0, 1]$）：
-            $$y(t) = \\int_0^1 (t-\\tau)\\,d\\tau = \\left[t\\tau - \\frac{1}{2}\\tau^2\\right]_0^1 = t - \\frac{1}{2}$$
-          </li>
-          <li>$2 < t \\le 3$（重なり $[t-2, 1]$）：
-            $$y(t) = \\int_{t-2}^1 (t-\\tau)\\,d\\tau = \\left[-\\frac{1}{2}(t-\\tau)^2\\right]_{t-2}^1 = 2 - \\frac{1}{2}(t-1)^2 = -\\frac{1}{2}t^2 + t + \\frac{3}{2}$$
-          </li>
+          <li>畳み込み積分：$y(t) = \\int_{-\\infty}^{\\infty} x(\\tau)\\,g(t-\\tau)\\,d\\tau$</li>
+          <li>積分公式：$\\int (t - \\tau)\\,d\\tau = -\\frac{1}{2}(t-\\tau)^2$（または $t\\tau - \\frac{1}{2}\\tau^2$）</li>
         </ul>
       </div>
-      <div class="sol-note">検算：$t=1$ で両式とも $\\frac{1}{2}$、$t=2$ で両式とも $\\frac{3}{2}$、$t=3$ で $0$ に一致！完璧です。</div>
+      <div class="sol-step">
+        <strong>1. $g(t-\\tau)$ の式と範囲</strong>
+        <p>$g(\\square) = \\square \\; (0 < \\square \\le 2)$ に $\\square = t-\\tau$ を代入：</p>
+        <p>範囲：$0 < t - \\tau \\le 2 \\iff \\mathbf{t-2 \\le \\tau < t}$、式：$g(t-\\tau) = \\mathbf{t - \\tau}$。</p>
+      </div>
+      <div class="sol-step">
+        <strong>2. $t$ の範囲ごとに積分（途中式フル展開）</strong>
+        <p><strong>① $t \\le 0$ または $t > 3$：</strong>$x(\\tau)$ の区間 $(0, 1]$ と重ならない $\\implies y(t) = \\mathbf{0}$</p>
+        <p><strong>② $0 < t \\le 1$</strong>（重なり $[0, t]$）：</p>
+        $$y(t) = \\int_0^t 1\\cdot(t-\\tau)\\,d\\tau = \\left[t\\tau - \\frac{1}{2}\\tau^2\\right]_0^t = \\left(t^2 - \\frac{1}{2}t^2\\right) - 0 = \\mathbf{\\frac{1}{2}t^2}$$
+        <p><strong>③ $1 < t \\le 2$</strong>（重なり $[0, 1]$）：</p>
+        $$y(t) = \\int_0^1 (t-\\tau)\\,d\\tau = \\left[t\\tau - \\frac{1}{2}\\tau^2\\right]_0^1 = \\left(t - \\frac{1}{2}\\right) - 0 = \\mathbf{t - \\frac{1}{2}}$$
+        <p><strong>④ $2 < t \\le 3$</strong>（重なり $[t-2, 1]$）：</p>
+        $$y(t) = \\int_{t-2}^{1} (t-\\tau)\\,d\\tau = \\left[-\\frac{1}{2}(t-\\tau)^2\\right]_{t-2}^{1} = -\\frac{1}{2}(t-1)^2 - \\left(-\\frac{1}{2}\\cdot 2^2\\right)$$
+        $$= -\\frac{1}{2}(t^2 - 2t + 1) + 2 = \\mathbf{-\\frac{1}{2}t^2 + t + \\frac{3}{2}}$$
+      </div>
+      <div class="sol-note">検算：$t=1$ で ②・③とも $\\frac{1}{2}$、$t=2$ で ③・④とも $\\frac{3}{2}$、$t=3$ で $0$ に一致！</div>
     `
   },
   {
@@ -368,20 +372,24 @@ window.PROBLEMS_DATA = [
       <p>交換法則 $(u * g)(t) = \\int_{-\\infty}^{\\infty} g(\\tau) u(t-\\tau)\\,d\\tau = \\int_{-\\infty}^{t} g(\\tau)\\,d\\tau$ を使うと、単に「$g(\\tau)$ を $0$ から $t$ まで積分するだけ」になって超ラクです！</p>
     `,
     solution: `
-      <div class="sol-step">
-        <p>$u(t-\\tau) = 1 \\; (\\tau \\le t)$ より、$y(t) = \\int_{-\\infty}^{t} g(\\tau)\\,d\\tau$ となる。</p>
+      <div class="sol-formula">
+        <strong>【この問題で使う公式】</strong>
         <ul>
-          <li>$t \\le 0$：$y(t) = 0$</li>
-          <li>$0 < t \\le 1$：
-            $$y(t) = \\int_0^t \\tau\\,d\\tau = \\frac{1}{2}t^2$$
-          </li>
-          <li>$1 < t \\le 2$：
-            $$y(t) = \\int_0^1 \\tau\\,d\\tau + \\int_1^t (2-\\tau)\\,d\\tau = \\frac{1}{2} + \\left[2\\tau - \\frac{1}{2}\\tau^2\\right]_1^t = -\\frac{1}{2}t^2 + 2t - 1$$
-          </li>
-          <li>$t > 2$：三角形の全面積 $= \\frac{1}{2} \\times 2 \\times 1 = 1$</li>
+          <li>畳み込みの交換法則：$u * g = g * u$</li>
+          <li>単位ステップとの畳み込み：$(u * g)(t) = \\int_{-\\infty}^{\\infty} g(\\tau)u(t-\\tau)\\,d\\tau = \\int_{-\\infty}^{t} g(\\tau)\\,d\\tau$</li>
         </ul>
       </div>
-      <div class="sol-note">検算：$t=1$ で $\\frac{1}{2}$、$t=2$ で $-2 + 4 - 1 = 1$。滑らかに繋がっています！</div>
+      <div class="sol-step">
+        <p>$u(t-\\tau)$ は $t-\\tau \\ge 0 \\iff \\tau \\le t$ で $1$ なので、$y(t) = \\int_{-\\infty}^{t} g(\\tau)\\,d\\tau$（$g$ を $t$ まで積分するだけ！）になる。</p>
+        <p><strong>① $t \\le 0$：</strong>$y(t) = \\mathbf{0}$</p>
+        <p><strong>② $0 < t \\le 1$：</strong></p>
+        $$y(t) = \\int_0^t \\tau\\,d\\tau = \\left[\\frac{1}{2}\\tau^2\\right]_0^t = \\mathbf{\\frac{1}{2}t^2}$$
+        <p><strong>③ $1 < t \\le 2$：</strong></p>
+        $$y(t) = \\int_0^1 \\tau\\,d\\tau + \\int_1^t (2-\\tau)\\,d\\tau = \\frac{1}{2} + \\left[2\\tau - \\frac{1}{2}\\tau^2\\right]_1^t = \\frac{1}{2} + \\left(2t - \\frac{1}{2}t^2\\right) - \\left(2 - \\frac{1}{2}\\right) = \\mathbf{-\\frac{1}{2}t^2 + 2t - 1}$$
+        <p><strong>④ $t > 2$：</strong></p>
+        $$y(t) = \\int_0^1 \\tau\\,d\\tau + \\int_1^2 (2-\\tau)\\,d\\tau = \\frac{1}{2} + \\frac{1}{2} = \\mathbf{1}$$
+      </div>
+      <div class="sol-note">検算：$t=1$ で ②・③とも $\\frac{1}{2}$、$t=2$ で ③・④とも $1$。滑らかに一致！</div>
     `
   },
 
